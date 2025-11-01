@@ -1,0 +1,159 @@
+
+/* ANIMAÇÕES PERSONALIZADAS */
+
+/* Animação de zoom sutil para elementos de fundo */
+@keyframes subtle-zoom {
+    0%, 100% { transform: scale(1.1); } /* Estado inicial e final */
+    50% { transform: scale(1.15); }     /* Zoom intermediário */
+}
+
+/* Animação de entrada com fade e movimento para cima */
+@keyframes fade-in-up {
+    from {
+        opacity: 0;                     /* Inicia invisível */
+        transform: translateY(30px);    /* Inicia 30px abaixo */
+    }
+    to {
+        opacity: 1;                     /* Termina totalmente visível */
+        transform: translateY(0);       /* Termina na posição original */
+    }
+}
+
+/* Classes de aplicação de animações */
+.animate-subtle-zoom { animation: subtle-zoom 20s ease-in-out infinite; }
+.fade-in-up { animation: fade-in-up 0.8s ease-out; }
+
+/* CARDS COM GLASSMORPHISM (Efeito de vidro fosco) */
+
+/* Card com efeito de vidro mais pronunciado */
+.glass-card {
+    background: rgba(255, 255, 255, 0.1);   /* Fundo branco semi-transparente */
+    backdrop-filter: blur(20px);             /* Desfoque do conteúdo detrás */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Borda sutil */
+}
+
+/* Card com efeito de vidro mais sutil */
+.glass-card-subtle {
+    background: rgba(255, 255, 255, 0.05);  /* Fundo ainda mais transparente */
+    backdrop-filter: blur(10px);            /* Desfoque menos intenso */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Borda mais suave */
+}
+
+/* SETAS CUSTOMIZADAS DO SPLIDE (Biblioteca de carrossel) */
+
+/* Estilo base para as setas de navegação */
+.custom-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.custom-arrow:hover {
+    background: rgba(244, 63, 94, 0.8);     
+    border-color: rgba(244, 63, 94, 0.5);  
+    transform: translateY(-50%) scale(1.1); 
+}
+
+.poster-grid-item {
+    opacity: 0;                       /* Inicia invisível */
+    transform: translateY(20px);      /* Inicia 20px deslocado para baixo */
+    animation: fade-in-up 0.8s ease-out forwards; /* Aplica animação de entrada */
+}
+
+/* EFEITOS HOVER PARA CARDS DE FILME */
+
+.movie-card {
+    transform-origin: center;  /* Define o ponto de origem para transformações */
+}
+
+/* ESQUELETO DE CARREGAMENTO PARA IMAGENS */
+
+.skeleton {
+    /* Gradiente animado para efeito de carregamento */
+    background: linear-gradient(90deg, rgba(255,255,255,0.1) 25%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.1) 75%);
+    background-size: 200% 100%;       /* Tamanho do gradiente para animação */
+    animation: loading 1.5s infinite; /* Animação contínua */
+}
+
+/* Animação do esqueleto de carregamento */
+@keyframes loading {
+    0% { background-position: 200% 0; }  /* Inicia com gradiente à direita */
+    100% { background-position: -200% 0; } /* Termina com gradiente à esquerda */
+}
+
+/* AJUSTES RESPONSIVOS */
+
+@media (max-width: 768px) {
+    /* Reduz tamanho das setas em dispositivos menores */
+    .custom-arrow {
+        width: 40px;
+        height: 40px;
+    }
+    
+    /* Ajusta posicionamento das setas em mobile */
+    .custom-arrow--prev { left: 10px; }
+    .custom-arrow--next { right: 10px; }
+}
+
+/* CONTAINER PARALAX */
+
+.hero-section {
+    perspective: 1000px; /* Define perspectiva para efeitos 3D */
+}
+
+/* REMOVER EFEITOS TILT EM DISPOSITIVOS MÓVEIS */
+
+@media (hover: none) {
+    [data-tilt] {
+        transform: none !important; /* Desabilita transformações em dispositivos touch */
+    }
+}
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-in-right {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fade-in-up 0.8s ease-out;
+}
+
+.animate-fade-in-right {
+    animation: fade-in-right 0.8s ease-out 0.2s both;
+}
+
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
